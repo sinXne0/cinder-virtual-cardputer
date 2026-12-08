@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import threading
 from pathlib import Path
@@ -32,6 +33,10 @@ class CinderDevice:
         root_text = str(self.root)
         if root_text not in sys.path:
             sys.path.insert(0, root_text)
+        # Make Cinder resolve fonts and built-in payloads from this firmware
+        # root, not from the host's /opt/cinder install.
+        os.environ["CINDER_HOME"] = root_text
+        os.environ["CINDER_INSTALLED"] = "1"
         import cinder.app as app_module
         loaded = Path(app_module.__file__).resolve()
         if self.root not in loaded.parents and loaded.parent != self.root:
