@@ -24,7 +24,7 @@ classifiers = [
 cinder-virtual = "cinder_virtual.__main__:main"
 
 [project.optional-dependencies]
-test = ["pytest>=7.0"]
+test = ["pytest>=7.0", "ruff>=0.5"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
