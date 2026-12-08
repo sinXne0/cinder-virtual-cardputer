@@ -19,6 +19,9 @@ can install or switch Cinder builds and external firmware slots.
   a source tarball, activate it, and roll back.
 - **Host radio mode:** Cinder can use the host's Wi-Fi, Bluetooth and radio
   adapters instead of simulated data when the host has them.
+- **Radio diagnostics:** shows detected Wi-Fi interfaces, monitor-mode support,
+  Bluetooth, required tools and QEMU binaries, so it is obvious why a feature is
+  unavailable.
 - **External firmware slots:** launch a user-supplied OS/firmware image with
   QEMU, or an arbitrary emulator command (for example an ESP32/QEMU command).
 - Screenshots for PRs and a per-user data directory.

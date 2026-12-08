@@ -18,6 +18,7 @@ except Exception:  # pragma: no cover - headless Python builds
 from PIL import Image
 
 from .device import CinderDevice
+from .diagnostics import radio_report
 from .firmware import FirmwareManager
 from .keys import parse_key, to_key_event
 from .paths import PACKAGE_ROOT, VirtualPaths
@@ -412,6 +413,8 @@ class VirtualWindow:
         device.add_command(label="Firmware manager…", command=self.open_firmware)
         device.add_command(label="Check / install Cinder update…",
                            command=self.install_update)
+        device.add_command(label="Radio diagnostics…",
+                           command=self.show_diagnostics)
         device.add_separator()
         radio = "on" if self.host_radio else "off"
         active = "on" if not self.lab_mode else "off"
@@ -537,6 +540,27 @@ class VirtualWindow:
 
     def open_firmware(self) -> None:
         FirmwareWindow(self)
+
+    def show_diagnostics(self) -> None:
+        win = tk.Toplevel(self.root)
+        win.title("Radio diagnostics")
+        win.configure(bg="#0b1013")
+        win.geometry("680x520")
+        body = tk.Frame(win, bg="#0b1013")
+        body.pack(fill="both", expand=True, padx=12, pady=12)
+        scroll = tk.Scrollbar(body)
+        scroll.pack(side="right", fill="y")
+        text = tk.Text(body, bg="#0e151a", fg="#d8e2e8", insertbackground="#36c9b2",
+                       font=("DejaVu Sans Mono", 9), wrap="none",
+                       yscrollcommand=scroll.set)
+        text.pack(side="left", fill="both", expand=True)
+        scroll.config(command=text.yview)
+        text.insert("1.0", "\n".join(radio_report(
+            self.device.root, self.manager.feed_url)))
+        text.config(state="disabled")
+        tk.Button(win, text="Close", command=win.destroy, takefocus=0,
+                  bg="#36c9b2", fg="#04110f", relief="flat",
+                  font=("DejaVu Sans Mono", 9, "bold")).pack(pady=(0, 10))
 
     def install_update(self) -> None:
         current = self.device.version
