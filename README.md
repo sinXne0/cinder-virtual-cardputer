@@ -62,7 +62,9 @@ Debian/Kali/Ubuntu:
 sudo apt install python3-tk python3-pil
 ```
 
-macOS/Windows: use the official Python build and `python -m pip install pillow`.
+macOS: use the official Python build and `python -m pip install pillow`.
+Windows is not supported yet because Cinder uses POSIX modules such as `pwd`
+and `fcntl`.
 
 ## Install and run
 
@@ -70,7 +72,7 @@ macOS/Windows: use the official Python build and `python -m pip install pillow`.
 git clone https://github.com/sinXne0/cinder-virtual-cardputer.git
 cd cinder-virtual-cardputer
 python3 -m venv .venv
-. .venv/bin/activate          # Windows: .\.venv\Scripts\activate
+. .venv/bin/activate
 python -m pip install -e .
 python -m cinder_virtual
 ```
@@ -85,7 +87,6 @@ Everything lives under a per-user data directory:
 
 - Linux: `~/.local/share/cinder-virtual-cardputer`
 - macOS: `~/Library/Application Support/cinder-virtual-cardputer`
-- Windows: `%LOCALAPPDATA%\cinder-virtual-cardputer`
 
 Cinder's own settings, logs and user payloads live in `cinder-data/`, so an OTA
 update never removes them.
